@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game catalog project</title>
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/games.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="filter-block auth-block" onclick="openAuthModal()">
+        🔐 Вход/Регистрация
+      </div>
+      <div class="filter-block favorite-block">⭐ Избранное</div>
+      <div class="filter-block language-block">🌐 Язык</div>
+    </aside>
+
+    <div class="content-wrapper">
+      <header class="header">
+        <div class="header-top">
+          <div class="search-bar">
+            <input
+              type="text"
+              placeholder="Поиск игр..."
+              class="search-input"
+              id="searchInput"
+            />
+            <button class="search-button" id="searchButton">🔍</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="games-grid" id="gamesGrid"></div>
+        <div id="searchMessage" style="display: none; color: #8c8c8c"></div>
+      </main>
+    </div>
+
+    <!-- Модальные окна -->
+    <div class="modal-overlay" id="loginModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title">Вход в аккаунт</h2>
+          <button class="modal-close" onclick="closeModal('loginModal')">
+            ×
+          </button>
+        </div>
+        <div class="modal-form">
+          <input
+            type="text"
+            placeholder="Логин"
+            class="modal-input"
+            id="modalLoginInput"
+          />
+          <input
+            type="password"
+            placeholder="Пароль"
+            class="modal-input"
+            id="modalPasswordInput"
+          />
+          <button class="modal-btn" onclick="handleModalLogin()">Войти</button>
+        </div>
+        <div class="modal-switch">
+          Нет аккаунта?
+          <button class="modal-switch-btn" onclick="switchToRegister()">
+            Зарегистрироваться
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="registerModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title">Регистрация</h2>
+          <button class="modal-close" onclick="closeModal('registerModal')">
+            ×
+          </button>
+        </div>
+        <div class="modal-form">
+          <input
+            type="text"
+            placeholder="Логин"
+            class="modal-input"
+            id="modalRegisterLogin"
+          />
+          <input
+            type="password"
+            placeholder="Пароль"
+            class="modal-input"
+            id="modalRegisterPassword"
+          />
+          <input
+            type="password"
+            placeholder="Повторите пароль"
+            class="modal-input"
+            id="modalRegisterPasswordConfirm"
+          />
+          <button class="modal-btn" onclick="handleModalRegister()">
+            Зарегистрироваться
+          </button>
+        </div>
+        <div class="modal-switch">
+          Есть аккаунт?
+          <button class="modal-switch-btn" onclick="switchToLogin()">
+            Войти
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Подключаем JS файлы -->
+    <script src="js/main.js"></script>
+    <script src="js/modal.js"></script>
+  </body>
+</html>
